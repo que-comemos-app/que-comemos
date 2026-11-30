@@ -9,7 +9,7 @@
   if (!/(^|\.)onrender\.com$/.test(location.hostname)) return;
   var m = document.createElement('meta');
   m.httpEquiv = 'Content-Security-Policy';
-  m.content = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com/html5-qrcode@2.3.8/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream:; connect-src 'self' https://world.openfoodfacts.org https://ar.openfoodfacts.org https://es.wikipedia.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'";
+  m.content = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com/html5-qrcode@2.3.8/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream:; connect-src 'self' https://world.openfoodfacts.org https://ar.openfoodfacts.org https://es.wikipedia.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://lens.google.com; frame-src 'none'";
   document.head.appendChild(m);
 })();
 </script>
@@ -1180,6 +1180,23 @@ a:not(.btn):not(.wa):not(.pedila){color:var(--accent)}
 .lens-help{margin-top:10px; padding:12px 14px; border:1px dashed var(--line); border-radius:14px; background:var(--surface)}
 .lens-help ol{margin:6px 0 10px; padding-left:20px; line-height:1.5}
 .lens-links{display:flex; flex-direction:column; gap:8px}
+.tr-addcol{font:inherit; display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:calc(100% - 24px); margin:10px 12px; padding:12px 14px; border:2px dashed var(--accent); border-radius:14px; background:transparent; color:var(--ink); cursor:pointer; text-align:left}
+.tr-addcol b{font-size:1.02rem}
+.tr-addcol small{color:var(--muted)}
+.tr-colx{font:inherit; display:block; margin:6px 12px 10px auto; border:0; background:none; color:var(--muted); text-decoration:underline; cursor:pointer}
+.tool-back{display:none !important}
+.hdr-back{font:inherit; flex:none; font-weight:800; font-size:.95rem; color:var(--accent); background:var(--surface); border:2px solid var(--accent); border-radius:999px; padding:8px 14px; cursor:pointer; white-space:nowrap}
+body.in-tool header.top h1{font-size:1.15rem; flex:1; min-width:0; text-align:center; white-space:nowrap}
+body.in-tool header.top{box-shadow:0 6px 12px -10px rgba(0,0,0,.6)}
+.tabbar[hidden]{display:none !important}
+#tab-casa.in-kind > *{display:none}
+.kind-title{margin:4px 0 10px; font-size:1.5rem}
+#list-area .kind-q{position:sticky; top:var(--hdr-h, 62px); z-index:12; box-shadow:0 0 0 8px var(--bg), 0 10px 14px -10px rgba(0,0,0,.6)}
+.ck-seg > button:last-child{grid-column:1 / -1}
+.ck-faq .yt-btn{margin:0 0 14px}
+.vtop{position:sticky; top:-22px; z-index:3; margin:-22px -18px 12px; padding:12px 16px; background:var(--surface); text-align:left; border-bottom:1px solid var(--line); border-radius:24px 24px 0 0}
+.mr-ico.tapico{position:relative; border:2px solid var(--accent); border-radius:14px; background:var(--ok-bg); cursor:pointer; padding-bottom:8px}
+.mr-ico.tapico::after{content:'Receta'; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); font-size:.6rem; font-weight:800; letter-spacing:.02em; color:#fff; background:var(--accent); border-radius:999px; padding:1px 6px; line-height:1.3}
 .guide{background:var(--ok-bg); border:2px solid var(--brand); border-radius:18px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; transition:opacity .25s, transform .25s}
 .guide.bye{opacity:0; transform:scale(.97)}
 .guide .g-t{font-family:var(--font-display); font-size:1.15rem; color:var(--accent)}
@@ -1210,14 +1227,15 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
 <body>
 <main>
   <header class="top">
+    <button type="button" class="hdr-back" id="hdr-back" data-back="1" hidden>⬅ Volver</button>
     <h1>Qué comemos<span>?</span></h1>
     <button type="button" class="btn ghost fbtn" id="filters-open" aria-haspopup="dialog">⚙️ Filtros</button>
   </header>
 
   <div class="tab" id="tab-inicio">
     <div class="home-main">
-      <button type="button" class="hm-btn casa" data-go="casa"><span class="hm-ico">🏠</span><b>Comer en casa</b><small>Recetas para cocinar hoy</small></button>
-      <button type="button" class="hm-btn afuera" data-go="afuera"><span class="hm-ico">🍽️</span><b>Comer afuera</b><small>Los mejores lugares</small></button>
+      <button type="button" class="hm-btn casa" data-go="casa"><span class="hm-ico">🏠</span><b>Recetas para comer en casa</b></button>
+      <button type="button" class="hm-btn afuera" data-go="afuera"><span class="hm-ico">🍽️</span><b>Comer afuera</b></button>
     </div>
     <h3 class="home-sec">Herramientas</h3>
     <div class="home-more six">
@@ -1270,6 +1288,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   </div>
 
   <div id="list-area">
+    <h2 class="kind-title" id="kind-title" hidden></h2>
     <div class="kind-seg" id="kind-seg" role="group" aria-label="Qué buscás"></div>
     <input type="search" id="kind-q" maxlength="80" class="vote-q kind-q" placeholder="🔎 Buscar…" autocomplete="off" enterkeyhint="search" hidden>
     <div class="votebar" id="votebar" hidden></div>
@@ -1381,8 +1400,9 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     <div id="scan-hist"></div>
     <div class="lens-box">
       <p class="sub">¿No tiene código de barras?</p>
-      <button type="button" class="btn ghost lens-btn" id="lens-open"><span class="lb-ico">🔍</span><span><b>¿Qué es esto?</b><small>Fotografiá una fruta, un plato o una etiqueta (con Google Lens)</small></span></button>
+      <button type="button" class="btn ghost lens-btn" id="lens-open"><span class="lb-ico">🔍</span><span><b>¿Qué es esto?</b><small>Sacale una foto a una fruta, un plato o una etiqueta y Google Lens te dice qué es</small></span></button>
       <div class="lens-help" id="lens-help" hidden></div>
+      <form id="lens-form" action="https://lens.google.com/v3/upload" method="POST" enctype="multipart/form-data" target="_blank" hidden><input type="file" name="encoded_image" id="lens-file" accept="image/*" capture="environment"></form>
     </div>
     <p class="note small">Datos de <a href="https://ar.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, una base de datos libre que carga gente de todo el mundo. Puede estar incompleta: si sos celíaco o tenés alergias, revisá siempre la etiqueta y el logo oficial "Sin TACC".</p>
   </section>
@@ -1484,8 +1504,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     {name:'Bebidas', ico:'🍹', items:['pisco','ginger ale','cynar','licor de café','jugo de tomate','gaseosa de pomelo','cerveza','café','fernet','gaseosa cola','gaseosa lima-limón','soda','agua tónica','jugo de naranja','ron','vodka','gin','tequila','cachaça','vermut','aperol','gancia','espumante','campari','yerba','licor de naranja']},
     {name:'Verduras', ico:'🥬', items:['acelga','ajo','ají','alcaucil','apio','arvejas','batata','berenjena','berro','brócoli','calabaza','cebolla','cebolla de verdeo','cebolla morada','chauchas','champiñones','choclo','coliflor','espárragos','espinaca','habas','hinojo','hongos','kale','lechuga','mandioca','morrón','nabo','papa','pepino','puerro','rabanito','radicheta','remolacha','repollo','repollo colorado','rúcula','tomate','tomate cherry','zanahoria','zapallito','zapallo','zucchini','achicoria','brotes de soja','endibia','escarola','gírgolas','hongos de pino','lechuga mantecosa','lechuga morada','morrón amarillo','morrón verde','papines','portobellos','repollitos de Bruselas','tomate perita','zapallo anco','zapallo cabutia','echalote','apio nabo','acelga baby','espinaca baby']},
     {name:'Frutas', ico:'🍎', items:['ananá','arándanos','banana','cereza','ciruela','coco','damasco','durazno','frutilla','higo','kiwi','lima','limón','mandarina','mango','manzana','maracuyá','melón','membrillo','naranja','palta','pera','pomelo','sandía','uva','ciruelas','frambuesas','granada','kaki','manzana verde','moras','níspero','papaya','pelón','quinoto','pomelo rosado','pera williams','uva pasa']},
-    {name:'Carnes rojas', ico:'🥩', items:['costilla','picaña','bife','bola de lomo','carne','carne picada','chivito','colita de cuadril','cordero','cuadril','entraña','falda','lomo','matambre','milanesas','nalga','osobuco','paleta','peceto','roast beef','vacío','aguja','bife de chorizo','carne para guiso','cuadrada','garrón','hamburguesas','marucha','ojo de bife','tapa de asado','tapa de nalga','tortuguita','costillar','carne picada especial']},
-    {name:'Cerdo', ico:'🐖', items:['kassler','bondiola','carré de cerdo','cerdo','costillas de cerdo','matambre de cerdo','pechito de cerdo','solomillo de cerdo','carne picada de cerdo','chuletas de cerdo','lechón','patitas de cerdo','pernil de cerdo','cuerito de cerdo']},
+    {name:'Carnes rojas', ico:'🥩', items:['costilla','costeleta','picaña','bife','bola de lomo','carne','carne picada','chivito','colita de cuadril','cordero','cuadril','entraña','falda','lomo','matambre','milanesas','nalga','osobuco','paleta','peceto','roast beef','vacío','aguja','bife de chorizo','carne para guiso','cuadrada','garrón','hamburguesas','marucha','ojo de bife','tapa de asado','tapa de nalga','tortuguita','costillar','carne picada especial']},
+    {name:'Cerdo', ico:'🐖', items:['kassler','bondiola','carré de cerdo','cerdo','costillas de cerdo','matambre de cerdo','pechito de cerdo','solomillo de cerdo','carne picada de cerdo','chuletas de cerdo','costeletas de cerdo','lechón','patitas de cerdo','pernil de cerdo','cuerito de cerdo']},
     {name:'Carnes blancas', ico:'🍗', items:['alitas de pollo','conejo','muslos de pollo','pato','pavo','pechuga de pollo','pollo','carne picada de pollo','codorniz','gallina','hamburguesas de pollo','milanesas de pollo','pollo entero','suprema']},
     {name:'Pescados y mariscos', ico:'🐟', items:['abadejo','anchoas','atún','caballa','calamares','camarones','kanikama','langostinos','lenguado','mejillones','merluza','pejerrey','salmón','sardinas','trucha','almejas','bacalao','boga','corvina','dorado','merluza negra','pacú','pulpo','salmón ahumado','surubí','tilapia','vieiras','mix de mariscos']},
     {name:'Fiambres y embutidos', ico:'🥓', items:['chorizo','jamón','jamón crudo','longaniza','morcilla','mortadela','panceta','salame','salchichas','butifarra','chorizo colorado','leberwurst','lomito ahumado','paleta cocida','pastrón','queso de cerdo','salamín','salchicha parrillera','sopressata','jamón cocido']},
@@ -2812,6 +2832,18 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     {n:'Pollo a la mostaza', t:45, v:0, p:['AR'], b:4, i:['pollo','mostaza','crema','cebolla'],
       q:[[1200,'g','de presas de pollo (pata muslo o pechuga)'],[2,'u','cucharada de mostaza','cucharadas de mostaza'],[200,'ml','de crema de leche'],[1,'u','cebolla','cebollas'],[100,'ml','de vino blanco o caldo'],[null,'','Sal, pimienta y aceite']],
       s:['Salpimentá las presas y dorálas en una sartén grande o cacerola con aceite, a fuego fuerte, de todos lados. Sacalas.','En la misma sartén rehogá la cebolla picada 5 minutos a fuego medio.','Agregá el vino o el caldo y raspá el fondo para levantar lo dorado. Dejá que hierva 2 minutos.','Sumá la mostaza y la crema, mezclá y volvé a poner el pollo.','Cociná tapado a fuego bajo 20 a 25 minutos (15 si es pechuga), dando vuelta las presas, hasta que estén cocidas y la salsa espese.','Serví con arroz blanco, puré o papas.']},
+    {n:'Costeletas a la parrilla', t:30, v:0, gf:1, pop:1, p:['AR'], b:4, i:['costeleta'],
+      q:[[4,'u','costeleta de unos 3 cm de grosor (350 g aprox.)','costeletas de unos 3 cm de grosor (350 g aprox.)'],[null,'','Sal gruesa, chimichurri o salsa criolla para servir']],
+      s:['Sacá las costeletas de la heladera 30 minutos antes, así se cocinan parejas.','Prepará el fuego: brasas bien encendidas, cubiertas de ceniza blanca, a fuego medio-fuerte (aguantás la mano a la altura de la parrilla unos 4 segundos).','Salá con sal gruesa justo antes de ponerlas.','Cociná 7 a 8 minutos de cada lado para que queden jugosas, o 10 a 12 si las querés a punto. Dalas vuelta una sola vez y no las pinches.','Pará el hueso unos minutos al final, apoyándolas de costado, para que se cocine la carne pegada al hueso.','Dejalas reposar 3 minutos y serví con chimichurri o salsa criolla. Tocá Acompañamiento para elegir papas fritas, ensalada o provoleta.']},
+    {n:'Costeletas a la plancha', t:20, v:0, gf:1, p:['AR'], b:2, i:['costeleta','ajo'],
+      q:[[2,'u','costeleta de 2 a 3 cm de grosor','costeletas de 2 a 3 cm de grosor'],[1,'u','diente de ajo','dientes de ajo'],[1,'u','cucharada de aceite','cucharadas de aceite'],[20,'g','de manteca (opcional)'],[null,'','Sal gruesa, pimienta y romero']],
+      s:['Secá bien las costeletas con papel de cocina y dejalas a temperatura ambiente 20 minutos.','Calentá una plancha o sartén de hierro a fuego fuerte hasta que humee apenas, con el aceite.','Salá y poné las costeletas. Dejalas 4 a 5 minutos sin moverlas, hasta que hagan costra.','Dalas vuelta y cociná 4 minutos más. En el último minuto, sumá la manteca, el ajo aplastado y el romero, y bañalas con esa manteca usando una cuchara.','Dejalas reposar 3 minutos antes de cortar. Elegí el acompañamiento: papas fritas, puré o ensalada.']},
+    {n:'Costeletas de cerdo al horno', t:45, v:0, gf:1, p:['AR'], b:4, i:['costeletas de cerdo|chuletas de cerdo','ajo','limón'],
+      q:[[4,'u','costeleta de cerdo','costeletas de cerdo'],[2,'u','diente de ajo','dientes de ajo'],[1,'u','limón (jugo)','limones (jugo)'],[2,'u','cucharada de mostaza','cucharadas de mostaza'],[2,'u','cucharada de aceite','cucharadas de aceite'],[null,'','Sal, pimienta, pimentón y romero']],
+      s:['Mezclá el ajo picado, el jugo de limón, la mostaza, el aceite, el pimentón, sal y pimienta.','Untá las costeletas con la mezcla y dejalas marinar al menos 30 minutos en la heladera (o desde la noche anterior).','Prendé el horno a 200 °C. Acomodá las costeletas en una fuente aceitada con unas ramitas de romero.','Horneá 25 a 30 minutos, dándolas vuelta a la mitad, hasta que estén doradas y el jugo salga transparente (el cerdo tiene que quedar bien cocido, sin partes rosadas).','Serví con puré de manzana, puré de batata o papas noisette.']},
+    {n:'Puré de manzana', t:25, v:1, gf:1, p:['AR','DE'], b:4, i:['manzana','manteca'],
+      q:[[4,'u','manzana verde','manzanas verdes'],[20,'g','de manteca'],[1,'u','cucharada de azúcar','cucharadas de azúcar'],[null,'','Una pizca de canela y de sal']],
+      s:['Pelá las manzanas, sacales el centro y cortalas en cubos.','Ponelas en una ollita con la manteca, el azúcar y 3 cucharadas de agua.','Cociná tapado a fuego bajo 12 a 15 minutos, hasta que estén muy tiernas.','Pisalas con un tenedor (o procesalas si lo querés liso) y sumá la pizca de canela y de sal.','Es el acompañamiento clásico de las costeletas y el lomo de cerdo.']},
     {n:'Bondiola a la parrilla', t:100, v:0, p:['AR'], b:4, i:['bondiola|cerdo'],
       q:[[1500,'g','de bondiola de cerdo entera'],[null,'','Sal gruesa, pimienta, pimentón, ajo y orégano (o chimichurri)'],[null,'','Opcional: pan francés, salsa criolla o barbacoa para sándwiches']],
       s:['Si la querés en sándwich, cortala en bifes de 1,5 cm; si no, abrila "en libro" (en una lámina pareja de 3 cm) para que se cocine pareja.','Condimentala con sal, pimienta, pimentón, ajo picado y orégano, o pintala con chimichurri.','Entera abierta: a fuego medio-bajo unos 35 a 40 minutos de cada lado. En bifes: a fuego medio, 8 a 10 minutos por lado.','El cerdo tiene que quedar bien cocido, sin rosado en el centro, pero jugoso. Dejala reposar 5 minutos.','Cortala en fetas y serví, o armá sándwiches con pan francés y salsa criolla.']},
@@ -3875,7 +3907,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     veg:     {l:'🥕 Vegetariana', note:'Sin carne, pollo ni pescado. Pueden llevar huevo y lácteos.', ok:function(r){ return !!r.v; }},
     vegan:   {l:'🌱 Vegana', note:'Sin ningún producto animal: nada de carne, huevo, lácteos ni miel.', ok:isVegan},
     pesc:    {l:'🐟 Pescetariana', note:'Vegetarianas o con pescados y mariscos, sin otras carnes.', ok:function(r){ return !!r.v || !RX.meat.test(txt(r)); }},
-    light:   {l:'🥗 Liviana', note:'Sin frituras ni ingredientes muy grasos, y sin postres.', ok:function(r){ var s = txt(r) + ' ' + r.s.join(' ').toLowerCase(); return !r.d && !RX.fried.test(r.n.toLowerCase() + ' ' + r.s.join(' ').toLowerCase()) && !RX.heavy.test(s); }},
+    light:   {l:'🥗 Liviana', note:'Sin frituras ni ingredientes muy grasos, sin postres, y porciones de hasta unas 650 kcal.', ok:function(r){ var s = txt(r) + ' ' + r.s.join(' ').toLowerCase(); return !r.d && !RX.fried.test(r.n.toLowerCase() + ' ' + r.s.join(' ').toLowerCase()) && !RX.heavy.test(s) && !(r._n && r._n[0] > (r.br ? 450 : 650)); }},
     prot:    {l:'💪 Alta en proteínas', note:'Al menos 20 g de proteína por porción (15 g en desayunos y meriendas). Son valores aproximados, calculados con las cantidades de cada receta.', ok:function(r){ var p = r._n ? r._n[1] : 0; return !r.sal && !(r.d && !r.br) && !(r.drink && !r.br) && p >= (r.br ? 15 : 20); }},
     keto:    {l:'🥑 Baja en carbohidratos', note:'Sin harinas, pan, pastas, arroz, papa, legumbres ni azúcar.', ok:function(r){ return !r.d && !RX.carbs.test(txt(r)); }}
   };
@@ -4165,6 +4197,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
 
   /* Datos nutricionales aproximados: se calculan con las cantidades de cada receta (valores cada 100 g: kcal, proteínas, carbohidratos, grasas, fibra; w = peso de 1 unidad en g) */
   var NUT = [
+    [/costeletas? de cerdo/, 220,25,0,13,0, 250],
+    [/costeleta/, 230,24,0,15,0, 350],
     [/^(cucharadas?|cucharaditas?|pizca|ramas?|ramitas?|hojas?|saquitos?|trozo) (de )?(orégano|pimentón|canela|comino|polvo de hornear|bicarbonato|salvia|nuez moscada|laurel|yerba|té negro|sal|agua|cúrcuma|tomillo|romero|jengibre|pimienta)|mate y bombilla/, 0,0,0,0,0, 3],
     [/trucha/, 148,20.8,0,6.6,0, 250],
     [/pepinillo/, 12,0.5,2,0.2,1, 30],
@@ -4538,7 +4572,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
         '<button type="button" class="vclear" data-voteclear="1">Empezar una votación nueva</button>' +
       '</div>';
   }
-  document.getElementById('kind-q').addEventListener('input', function(){ kindQ = this.value; shown = 3; renderResults(true); });
+  document.getElementById('kind-q').addEventListener('input', function(){ kindQ = this.value; shown = pageN(); renderResults(true); });
   document.getElementById('vote-q').addEventListener('input', function(){ voteQ = this.value; renderVoteTab(); });
   function renderVotes(){
     var bar = document.getElementById('votebar');
@@ -4551,6 +4585,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     var m = document.getElementById('vmodal');
     if (!m){ m = document.createElement('div'); m.id = 'vmodal'; document.body.appendChild(m); }
     m.className = 'vmodal ' + (cls || '');
+    /* las ventanas con receta llevan el Volver fijo arriba, como el resto de la app */
+    if (/guarn-m|ruta-m/.test(cls || '') || html.indexOf('class="guarn-modal"') !== -1) html = '<div class="vtop"><button type="button" class="hdr-back" data-vclose="1">⬅ Volver</button></div>' + html;
     m.innerHTML = '<div class="vbox" role="dialog" aria-modal="true">' + html + '</div>';
     m.hidden = false;
     return m;
@@ -4742,7 +4778,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   }
   var lastReady = -1;
   /* Un dibujito para cada tipo de plato */
-  var ICONS = [[/masa madre casera/i,'🫙'],[/rabas|calamar/i,'🦑'],[/relleno|rellena/i,'🫑'],[/tamal|humita/i,'🌽'],[/chipá/i,'🧀'],[/alfajor|pastafrola|pastelito|torta|rogel|bizcochuelo|chocotorta|vigilante|frutas/i,'🍰'],[/matambre|vitel|lomito|chorip|provoleta|asado|carne al horno|riojana/i,'🥩'],[/escabeche|conserva|chimichurri|salsa criolla/i,'🫙'],[/sorrentino|ravioles|ñoqui|fideos caseros|canelon/i,'🍝'],[/postre|flan|budín|arroz con leche|strudel|panqueque|tostadas francesas/i,'🍮'],[/pizza|fugazz/i,'🍕'],[/empanada/i,'🥟'],[/hamburguesa/i,'🍔'],[/sopa|minestrone|gazpacho|crema de/i,'🥣'],[/ensalad|caprese|tabule/i,'🥗'],[/fideo|spaghetti|tallarin|pasta|ñoqui|lasaña|canelon/i,'🍝'],[/paella|arroz|risotto|wok/i,'🍚'],[/guiso|locro|carbonada|lenteja|chili|curry|garbanzo|cacciatora|puchero|buseca|cazuela|niños envueltos/i,'🍲'],[/tarta|pastel|humita/i,'🥧'],[/tortilla|omelette|revuelto|huevo|frittata|shakshuka|tortita/i,'🍳'],[/pollo|brochette/i,'🍗'],[/merluza|salmón|langostino|atún|trucha|pejerrey|lenguado|abadejo|dorado|corvina|brótola/i,'🐟'],[/milanesa|bife|bondiola|albóndiga|asado/i,'🥩'],[/salchicha|chucrut/i,'🌭'],[/pan|tostado|bruschetta/i,'🥖'],[/papa|puré|batata/i,'🥔'],[/hummus|falafel/i,'🧆'],[/berenjena|zapallito|coliflor|pisto|verdura/i,'🥦']];
+  var ICONS = [[/masa madre casera/i,'🫙'],[/rabas|calamar/i,'🦑'],[/relleno|rellena/i,'🫑'],[/tamal|humita/i,'🌽'],[/chipá/i,'🧀'],[/alfajor|pastafrola|pastelito|torta|rogel|bizcochuelo|chocotorta|vigilante|frutas/i,'🍰'],[/matambre|vitel|lomito|chorip|provoleta|asado|carne al horno|riojana/i,'🥩'],[/escabeche|conserva|chimichurri|salsa criolla/i,'🫙'],[/sorrentino|ravioles|ñoqui|fideos caseros|canelon/i,'🍝'],[/postre|flan|budín|arroz con leche|strudel|panqueque|tostadas francesas/i,'🍮'],[/pizza|fugazz/i,'🍕'],[/empanada/i,'🥟'],[/hamburguesa/i,'🍔'],[/sopa|minestrone|gazpacho|crema de/i,'🥣'],[/ensalad|caprese|tabule/i,'🥗'],[/fideo|spaghetti|tallarin|pasta|ñoqui|lasaña|canelon/i,'🍝'],[/paella|arroz|risotto|wok/i,'🍚'],[/guiso|locro|carbonada|lenteja|chili|curry|garbanzo|cacciatora|puchero|buseca|cazuela|niños envueltos/i,'🍲'],[/tarta|pastel|humita/i,'🥧'],[/tortilla|omelette|revuelto|huevo|frittata|shakshuka|tortita/i,'🍳'],[/pollo|brochette/i,'🍗'],[/merluza|salmón|langostino|atún|trucha|pejerrey|lenguado|abadejo|dorado|corvina|brótola/i,'🐟'],[/milanesa|bife|bondiola|albóndiga|asado|costeleta|chuleta|entraña|vacío|matambre/i,'🥩'],[/salchicha|chucrut/i,'🌭'],[/pan|tostado|bruschetta/i,'🥖'],[/papa|puré|batata/i,'🥔'],[/hummus|falafel/i,'🧆'],[/berenjena|zapallito|coliflor|pisto|verdura/i,'🥦']];
   function dishIcon(r){
     if (r.sal) return '🫙';
     if (r.br){
@@ -4797,6 +4833,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     [/papillote/i, ['Tiritas de zucchini y zanahoria','Arroz integral','Ensalada mixta']],
     [/portuguesa/i, ['Puré de papa','Puré de coliflor','Arroz blanco']],
     [/^milanesa|milanesas|suprema|escalope|schnitzel/i, ['Puré de papa','Papas fritas caseras','Ensalada rusa','Ensalada mixta','Papas españolas','Puré mixto']],
+    [/costeletas? de cerdo/i, ['Puré de manzana','Puré de batata','Papas noisette','Papas rústicas al horno','Ensalada de repollo (coleslaw)']],
+    [/costeleta/i, ['Papas fritas caseras','Ensalada mixta','Puré de papa','Ensalada rusa','Papas noisette','Provoleta','Ensalada de tomate y cebolla']],
     [/^asado$|bife|entraña|vacío|picaña|choripán|chorizo/i, ['Ensalada mixta','Ensalada de tomate y cebolla','Ensalada rusa','Papas fritas caseras','Papa al plomo','Provoleta']],
     [/hamburguesa/i, ['Papas fritas caseras','Papas rústicas al horno','Ensalada mixta']],
     [/pollo/i, ['Papas rústicas al horno','Puré de papa','Ensalada rusa','Arroz blanco','Ensalada mixta','Calabaza al horno']],
@@ -4807,7 +4845,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     [/^huevos fritos|^huevo/i, ['Papas fritas caseras','Arroz blanco']]
   ];
   /* Acompañamientos: van al lado de un plato principal, no solos (salvo ensaladas completas como la César) */
-  var SIDE_RE = /^(puré|papas? (noisette|fritas|rústicas|españolas|soufflé|al plomo|rösti|al horno|a la provenzal|gratinadas|a la crema)|batatas (al horno|fritas)|arroz (blanco|integral|primavera|árabe)|choclo hervido|zapallitos salteados|acelga o espinaca|espinaca a la crema|calabaza al horno|vegetales (asados|grillados)|tiritas|brócoli al horno|coliflor (rebozada|gratinada)|chauchas con huevo|champiñones al ajillo|provoleta|morrones asados|tabule|ensaladilla rusa|patatas bravas|croquetas de (papa|arroz)|polenta frita|fainá|chipa guazú|budín de zapallitos|espárragos gratinados|alcauciles con vinagreta|ensalada (?!césar|de atún|de lentejas|de quinoa|de garbanzos|de pollo|tibia|de arroz|de fideos|de cuscús|de frutas))/i;
+  var SIDE_RE = /^(puré|papas? (noisette|fritas|rústicas|españolas|soufflé|al plomo|rösti|al horno|a la provenzal|gratinadas|a la crema)|batatas (al horno|fritas)|arroz (blanco|integral|primavera|árabe)|choclo hervido|zapallitos salteados|acelga o espinaca|espinaca a la crema|calabaza al horno|vegetales (asados|grillados)|tiritas|brócoli al horno|coliflor (rebozada|gratinada)|chauchas con huevo|champiñones al ajillo|provoleta|morrones asados|tabule|puré de manzana|ensaladilla rusa|patatas bravas|croquetas de (papa|arroz)|polenta frita|fainá|chipa guazú|budín de zapallitos|espárragos gratinados|alcauciles con vinagreta|ensalada (?!césar|de atún|de lentejas|de quinoa|de garbanzos|de pollo|tibia|de arroz|de fideos|de cuscús|de frutas))/i;
   function isSide(r){ return !!r && SIDE_RE.test(r.n); }
   var GUARN_SKIP = /^(puré|papas|papa |ensalada|arroz blanco|arroz integral|tiritas|calabaza al horno|batatas|choclo|zapallitos|acelga)/i;
   function guarnFor(r){
@@ -4854,6 +4892,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   }
 
 
+  /* en la pantalla de un tipo de receta se ven más por tanda */
+  function pageN(){ return tab === 'casa' && kind ? 10 : 3; }
   var shown = 3, resCount = 0, resVisible = false, showClose = false, goLabel = '';
   var TABS = ['inicio','casa','tengo','semana','compras','afuera','votar','escanear','precios','entrenar','cocina'];
   var tab = 'inicio';
@@ -4871,6 +4911,17 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       if (b.getAttribute('data-tab') === curT) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     mode = tab === 'afuera' ? 'afuera' : 'casa';
+    updBack();
+  }
+  /* Volver: fijo arriba en todas las herramientas. En la pantalla principal no hay Inicio (ya estás ahí),
+     y en Mis listas tampoco hay Volver porque repetiría el Inicio de abajo */
+  function updBack(){
+    var hb = document.getElementById('hdr-back'); if (!hb) return;
+    var prevT = navStack.filter(function(x){ return x !== tab; }).pop() || 'inicio';
+    hb.hidden = tab === 'inicio' || (tab === 'compras' && shopView === 'home' && prevT === 'inicio');
+    document.body.classList.toggle('in-tool', tab !== 'inicio');
+    var tb = document.querySelector('.tabbar'); if (tb) tb.hidden = tab === 'inicio';
+    var hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--hdr-h', hd.offsetHeight + 'px');
   }
   var kindQ = '', kindQLast = '';
   function updateFoot(){ var ft = document.getElementById('foot'); if (ft) ft.hidden = tab !== 'tengo' && tab !== 'semana'; }
@@ -4880,7 +4931,13 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     if (!la) return;
     var homeActive = !!kind || occasion !== 'todas';
     la.hidden = !(tab === 'tengo' || (tab === 'casa' && homeActive));
-    document.getElementById('kind-seg').hidden = tab === 'casa' && !kind;
+    /* En Recetas, cada tipo (tragos, postres…) tiene su propia pantalla, con el buscador fijo arriba */
+    var inKind = tab === 'casa' && !!kind;
+    document.getElementById('kind-seg').hidden = tab === 'casa';
+    document.getElementById('tab-casa').classList.toggle('in-kind', inKind);
+    var kt = document.getElementById('kind-title');
+    kt.hidden = !inKind;
+    if (inKind) kt.textContent = ({comidas:'🍽️ Comidas', desayunos:'☕ Desayunos y meriendas', postres:'🍰 Postres', tragos:'🍹 Tragos', salsas:'🫙 Salsas'})[kind] || '';
     var kq = document.getElementById('kind-q');
     kq.hidden = !(tab === 'casa' && kind);
     kq.placeholder = kind === 'salsas' ? '🔎 Buscar una salsa…' : kind === 'tragos' ? '🔎 Buscar un trago o bebida…' : kind === 'postres' ? '🔎 Buscar un postre…' : kind === 'desayunos' ? '🔎 Buscar un desayuno o merienda…' : '🔎 Buscar una comida…';
@@ -4898,9 +4955,9 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     var k = e.target.closest('[data-gokind]');
     if (k){
       var nk = k.getAttribute('data-gokind');
-      kind = k.hasAttribute('data-open') ? nk : (kind === nk ? '' : nk);
+      kind = nk; kindQ = '';
       renderKind(); renderResults(); updateListArea();
-      if (kind) try { document.getElementById('list-area').scrollIntoView({behavior:'smooth', block:'start'}); } catch (er) {}
+      try { window.scrollTo(0, 0); } catch (er) {}
       return;
     }
     if (e.target.closest('[data-goocc]')) openSheet(true, 'occ');
@@ -5000,22 +5057,28 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     var box = document.getElementById('lens-help');
     var store = kind === 'ios' ? '<a class="btn ghost" href="https://apps.apple.com/app/google/id284815942" target="_blank" rel="noopener">⬇️ Bajar la app de Google</a>' :
       kind === 'android' ? '<a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.google.ar.lens" target="_blank" rel="noopener">⬇️ Bajar Google Lens</a>' : '';
-    box.innerHTML = '<p><b>No se pudo abrir Google Lens.</b></p><ol>' +
+    box.innerHTML = '<p><b>Otra forma de usar Google Lens:</b></p><ol>' +
       (kind === 'ios' ? '<li>Abrí la <b>app de Google</b> (la de la G de colores).</li><li>Tocá el ícono de la <b>cámara 📷</b> en la barra de búsqueda.</li><li>Apuntá a lo que querés saber y tocá el botón de buscar.</li>' :
        '<li>Abrí la <b>app de Google</b> o <b>Google Lens</b>.</li><li>Tocá el ícono de la <b>cámara 📷</b> en la barra de búsqueda.</li><li>Apuntá a lo que querés saber.</li>') +
       '</ol><div class="lens-links">' + store + '<a class="btn ghost" href="https://lens.google.com/" target="_blank" rel="noopener">🌐 Usar Google Lens en la web</a></div>';
     box.hidden = false;
     try { box.scrollIntoView({behavior:'smooth', block:'center'}); } catch (e) {}
   }
+  /* "¿Qué es esto?": sacás una foto con la cámara y se la mandamos a Google Lens, que muestra qué es.
+     Así funciona igual en iPhone y Android, sin depender de que se abra otra app */
   document.getElementById('lens-open').addEventListener('click', function(){
-    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
     document.getElementById('lens-help').hidden = true;
-    if (!ios && !android){ window.open('https://lens.google.com/', '_blank', 'noopener'); return; }
-    var left = false, onHide = function(){ if (document.hidden) left = true; };
-    document.addEventListener('visibilitychange', onHide);
-    setTimeout(function(){ document.removeEventListener('visibilitychange', onHide); if (!left && !document.hidden) lensHelp(ios ? 'ios' : 'android'); }, 1800);
-    if (ios) location.href = 'googleapp://lens';
-    else location.href = 'intent://lens/#Intent;scheme=googleapp;package=com.google.android.googlequicksearchbox;S.browser_fallback_url=' + encodeURIComponent('https://lens.google.com/') + ';end';
+    var f = document.getElementById('lens-file'); f.value = ''; f.click();
+  });
+  document.getElementById('lens-file').addEventListener('change', function(){
+    if (!this.files || !this.files[0]) return;
+    var box = document.getElementById('lens-help');
+    box.innerHTML = '<p><b>🔍 Buscando en Google Lens…</b></p><p class="note">Los resultados se abren en otra pestaña. Si no aparecen, tocá <b>Probar de otra forma</b>.</p><div class="lens-links"><button type="button" class="btn ghost" data-lenshelp="1">Probar de otra forma</button></div>';
+    box.hidden = false;
+    try { document.getElementById('lens-form').submit(); } catch (e) { lensHelp(/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : 'android'); }
+  });
+  document.getElementById('lens-help').addEventListener('click', function(e){
+    if (e.target.closest('[data-lenshelp]')) lensHelp(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : '');
   });
   function scanCenter(){
     var cam = document.getElementById('scan-cam'); if (!cam || cam.hidden) return;
@@ -5219,6 +5282,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     if (tab === 'compras' && shopView !== 'home'){ shopView = 'home'; listMode = ''; editing = -1; clearArm = false; renderShop(); try { window.scrollTo(0, 0); } catch (e) {} return; }
     /* Dentro del Plan de alimentación, el paso anterior es elegir el objetivo */
     if (tab === 'entrenar' && tr.obj && !trChoose){ trChoose = true; trPick = null; trMsg = ''; renderTrain(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+    /* Dentro de un tipo de receta (tragos, postres…), el paso anterior es la pantalla de Recetas */
+    if (tab === 'casa' && kind){ kind = ''; kindQ = ''; renderKind(); renderResults(); updateListArea(); try { window.scrollTo(0, 0); } catch (e) {} return; }
     var prev = navStack.pop();
     while (prev === tab) prev = navStack.pop();
     goTab(prev || 'inicio', true);
@@ -5226,12 +5291,19 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   function goTab(t, isBack){
     if (!isBack && t !== tab){ if (t === 'inicio') navStack = []; else { navStack.push(tab); if (navStack.length > 20) navStack.shift(); } }
     if (t !== 'escanear') try { stopScan(); } catch (e) {}
+    if (t === 'casa' && !isBack && tab !== 'casa'){ kind = ''; kindQ = ''; }
+    /* Cada herramienta arranca limpia cuando entrás desde otra pantalla (no al volver con Volver) */
+    if (t === 'cocina' && !isBack && tab !== 'cocina'){ ckSec = 'preg'; ckPQ = ''; ckQ = ''; }
+    if (t === 'semana' && !isBack && tab !== 'semana'){ picking = null; pickQ = ''; }
+    if (t === 'escanear' && !isBack && tab !== 'escanear'){ try { document.getElementById('scan-out').innerHTML = ''; document.getElementById('scan-code').value = ''; } catch (e) {} }
+    /* Comer afuera arranca limpio cada vez que entrás: sin el tipo de comida que elegiste la vez anterior */
+    if (t === 'afuera' && !isBack && tab !== 'afuera'){ food = ''; try { foodInput.value = ''; renderFoods(); updateMaps(); } catch (e) {} }
     if (t === 'compras' && tab !== 'compras'){ shopView = 'home'; listMode = ''; editing = -1; clearArm = false; savedMsg = ''; }
     tab = t;
     try { localStorage.setItem('que-comemos-tab', t); } catch (e) {}
     renderTab(); renderResults(); renderSearch(); renderMenu(); renderShop();
     if (t === 'precios') renderPrices();
-    if (t === 'entrenar'){ if (!isBack) trChoose = false; renderTrain(); }
+    if (t === 'entrenar'){ if (!isBack) trChoose = true; renderTrain(); }
     if (t === 'cocina') renderCocina();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -5424,7 +5496,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     try { document.getElementById('clear').hidden = !(selected.size || custom.length); } catch (e) {}
     try { renderFsum(); } catch (e) {}
     try { updateListArea(); } catch (e) {}
-    if (keep !== true){ shown = 3; showClose = false; }
+    if (keep !== true){ shown = pageN(); showClose = false; }
     var names = Array.from(selected);
     goLabel = '';
     if (!useHave){
@@ -5446,7 +5518,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       var kindLbl = kind === 'desayunos' ? 'desayunos y meriendas' : kind === 'salsas' ? 'salsas' : kind === 'tragos' ? 'tragos y bebidas' : kind === 'postres' ? 'postres' : 'recetas';
       elRes.innerHTML = (!all.length ? '' : '<div class="group-head"><p class="note">' + (kw.length ? (all.length === 1 ? 'Encontramos <strong>1</strong> receta.' : 'Encontramos <strong>' + all.length + '</strong> ' + kindLbl + '.') : (all.length === 1 ? 'Hay <strong>1</strong> sola receta para esto.' : 'Hay <strong>' + all.length + '</strong> ' + kindLbl + ', empezando por las más populares.')) + '</p></div>') +
         (all.length ? '<div class="group">' + all.slice(0, shown).map(function(m, i){ return card(m, i); }).join('') +
-          (restA > 0 ? '<button type="button" class="btn big more-btn">Ver ' + Math.min(3, restA) + ' recetas más <span>(quedan ' + restA + ')</span></button>' : '') + '</div>'
+          (restA > 0 ? '<button type="button" class="btn big more-btn">Ver ' + Math.min(pageN(), restA) + ' recetas más <span>(quedan ' + restA + ')</span></button>' : '') + '</div>'
         : '<div class="empty">' + (kw.length ? 'No encontramos "' + esc(kindQ) + '". Probá con otra palabra.' : 'No encontramos recetas con esos filtros.') + '</div>' + (kw.length ? pedilaBtn(kindQ) : ''));
       resCount = all.length; checkRes();
       return;
@@ -5492,7 +5564,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       top = '<div class="group-head"><p class="note">Recetas a las que te faltan 1 o 2 ingredientes (<strong>' + close.length + '</strong>).</p></div>';
     }
     body = '<div class="group">' + view.slice(0, shown).map(function(m, i){ return card(i === 0 && !showClose && ready.length ? Object.assign({best: m.opt.length ? '🎉 ¡Lo podés cocinar!' : '🎉 ¡Tenés todo para hacerlo!'}, m) : m, i); }).join('') +
-      (rest > 0 ? '<button type="button" class="btn big more-btn">Ver ' + Math.min(3, rest) + ' recetas más <span>(quedan ' + rest + ')</span></button>' : '') + '</div>';
+      (rest > 0 ? '<button type="button" class="btn big more-btn">Ver ' + Math.min(pageN(), rest) + ' recetas más <span>(quedan ' + rest + ')</span></button>' : '') + '</div>';
     if (close.length && (ready.length || !showClose)) body += '<button type="button" class="btn ghost close-btn">' + (showClose ? '← Volver a las que podés cocinar ya (' + ready.length + ')' : (ready.length ? '¿Te faltan 1 o 2 cosas? Ver ' + close.length + ' recetas más →' : 'Ver ' + close.length + (close.length === 1 ? ' receta a la que le faltan' : ' recetas a las que te faltan') + ' 1 o 2 cosas →')) + '</button>';
     if (!view.length) body = body.indexOf('close-btn') !== -1 && !ready.length ? body.slice(body.indexOf('<button type="button" class="btn ghost close-btn">')) : '';
     elRes.innerHTML = top + body;
@@ -5591,7 +5663,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       (weekOff !== 0 ? '<button type="button" class="wn-today" data-wk="0">Volver a esta semana</button>' : '');
     if (!menuOpen) return;
     document.getElementById('menu-serv').innerHTML = servChip(true) + (diet !== 'general' ? '<span class="ms-chip">' + esc(DIETS[diet].l) + '</span>' : '') + conds.map(function(k){ return '<span class="ms-chip">' + esc(CONDS[k].l) + '</span>'; }).join('') + '' +
-      '<span class="ms-hint">' + (count ? 'Tocá un plato para ver la receta · 📌 lo deja fijo' : 'Tocá una comida para elegir el plato') + '</span>';
+      '<span class="ms-hint">' + (count ? 'Tocá el dibujo para ver la receta · el nombre para cambiar el plato · 📌 lo deja fijo' : 'Tocá una comida para elegir el plato') + '</span>';
     var wd = weekDates(), todayI = weekOff === 0 ? (new Date().getDay() + 6) % 7 : -1;
     var DFULL = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
     (function(){ var pkEl = document.getElementById('menu-picker'), mw = document.getElementById('menu-week'); if (pkEl && pkEl.parentNode !== mw.parentNode) mw.parentNode.insertBefore(pkEl, mw.nextSibling); })();
@@ -5604,7 +5676,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
         if (tx) return '<button type="button" class="mrow' + (lk ? ' locked' : '') + '" data-slot="' + key + '"><span class="mr-ico">📝</span><span class="mr-t"><small>' + m[1] + '</small><b>' + esc(tx) + '</b></span>' +
           '<span class="mr-pin" data-lock="' + key + '" role="button" aria-label="' + (lk ? 'Destrabar' : 'Dejar fijo') + '"><span class="pin">📌</span>' + (lk ? '<em>Fijo</em>' : '') + '</span><span class="mr-x" data-rm="' + key + '" role="button" aria-label="Quitar">✕</span></button>';
         if (!r) return '<button type="button" class="mrow empty' + (picking === key ? ' active' : '') + '" data-slot="' + key + '"><span class="mr-ico">＋</span><span class="mr-t"><small>' + m[1] + '</small><b>Elegir plato</b></span></button>';
-        return '<button type="button" class="mrow' + (lk ? ' locked' : '') + (picking === key ? ' active' : '') + '" data-slot="' + key + '"><span class="mr-ico">' + dishIcon(r) + '</span><span class="mr-t"><small>' + m[1] + '</small><b>' + esc(r.n) + (menu.side[key] && recipeByName(menu.side[key]) ? ' <span class="mr-side">con ' + esc(sideLabel(menu.side[key])) + '</span>' : '') + '</b></span>' +
+        return '<button type="button" class="mrow' + (lk ? ' locked' : '') + (picking === key ? ' active' : '') + '" data-slot="' + key + '"><span class="mr-ico tapico" data-mview="' + key + '" role="button" aria-label="Ver la receta">' + dishIcon(r) + '</span><span class="mr-t"><small>' + m[1] + '</small><b>' + esc(r.n) + (menu.side[key] && recipeByName(menu.side[key]) ? ' <span class="mr-side">con ' + esc(sideLabel(menu.side[key])) + '</span>' : '') + '</b></span>' +
           '<span class="mr-pin" data-lock="' + key + '" role="button" aria-label="' + (lk ? 'Destrabar' : 'Dejar fijo') + '"><span class="pin">📌</span>' + (lk ? '<em>Fijo</em>' : '') + '</span><span class="mr-x" data-rm="' + key + '" role="button" aria-label="Quitar">✕</span></button>';
       }).join('') + '</div>';
     }).join('');
@@ -5700,9 +5772,9 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   /* Elige un acompañamiento que vaya con el plato ("Milanesas" → puré, papas fritas, ensalada rusa…) */
   /* Platos que ya vienen con su acompañamiento o no lo llevan */
   var NO_SIDE = / con |bowl|poke|curry|wok|arroz|guiso|estofado|cazuela|sopa|crema de|tarta|empanad|pastel|pizza|sándwich|tacos|fajitas|burrito|wraps?\b|risotto|paella|lasaña|fideos|pasta|ñoquis|ravioles|canelones|sorrentinos|tallarines|spaghetti|chop suey|agridulce|teriyaki|kung pao|tikka|stroganoff|vizcaína|a la vasca|papillote|portuguesa|maryland|completo|choripán|chivito uruguayo|fish and chips|nuggets|al disco|puchero|locro|carbonada|feijoada|moqueca|lomo saltado|ají de gallina|ramen|pad thai|yakisoba|shawarma|enchiladas|quesadillas|calzone|salpicón|a la criolla|vitel toné|niños envueltos|humita|tamales|mondongo|buseca/i;
-  function pickSide(r, not){
+  function pickSide(r, not, light){
     if (!r || NO_SIDE.test(r.n)) return '';
-    var o = r ? guarnFor(r).filter(function(n){ var g = recipeByName(n); return g && dietOk(g); }) : [];
+    var o = r ? guarnFor(r).filter(function(n){ var g = recipeByName(n); return g && dietOk(g) && (!light || !g._n || g._n[0] <= 220); }) : [];
     if (!o.length) return '';
     /* el primero de la lista es el clásico (milanesa con puré, pescado con papas noisette): sale la mitad de las veces */
     if (o[0] !== not && Math.random() < .5) return o[0];
@@ -5719,31 +5791,68 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     from = from.filter(function(r){ return r.p.indexOf(home) !== -1; }).length > 5 && Math.random() < .75 ? from.filter(function(r){ return r.p.indexOf(home) !== -1; }) : from;
     if (from.length){ var nr = from[Math.floor(Math.random() * from.length)]; menu.slots[key] = nr.n; menu.side[key] = pickSide(nr); }
   }
+  /* Tipos de plato, para que la semana quede equilibrada */
+  var MT = {
+    pasta: /fideos|ravioles|ñoquis|noquis|lasaña|sorrentinos|canelones|tallarines|spaghetti|espagueti|capeletis|tortellini|penne|macarrones|risotto|\bpastas?\b/i,
+    guiso: /guiso|estofado|locro|cazuela|puchero|carbonada|mondongo|buseca|feijoada|cassoulet|fabada/i,
+    carne: /bife|carne|asado|vacío|lomo|matambre|entraña|cerdo|bondiola|costeleta|chorizo|hamburguesa|albóndiga|osobuco|peceto|colita|nalga|cuadril|milanesa(?!s? de (pollo|soja|berenjena|pescado|merluza))/i,
+    pescado: /merluza|pescado|salmón|trucha|atún|lenguado|pejerrey|abadejo|corvina|brótola|mariscos|langostinos|calamar|surubí|dorado/i
+  };
+  function mealType(r){
+    var n = r.n, s2 = n.toLowerCase() + ' ' + r.s.join(' ').toLowerCase();
+    return {pasta:MT.pasta.test(n), guiso:MT.guiso.test(n), frito:RX.fried.test(s2), carne:MT.carne.test(n) && !MT.pescado.test(n), pescado:MT.pescado.test(n), veg:!!r.v, kcal:r._n ? r._n[0] : 600};
+  }
+  /* Límites por semana y reglas de la noche (más liviana que el mediodía) */
+  var WEEK_MAX = {pasta:2, guiso:2, frito:2, carne:4, heavy:2};
+  function mealFits(r, m, cnt, strict){
+    var t = mealType(r), night = m === 'c';
+    if (t.pasta && cnt.pasta >= WEEK_MAX.pasta) return false;
+    if (t.guiso && cnt.guiso >= WEEK_MAX.guiso) return false;
+    if (t.frito && cnt.frito >= WEEK_MAX.frito) return false;
+    if (t.carne && cnt.carne >= WEEK_MAX.carne) return false;
+    if (t.kcal > 950 && (night || cnt.heavy >= WEEK_MAX.heavy)) return false;
+    if (night && (t.guiso || t.frito || t.kcal > 700)) return false;
+    if (night && t.pasta && t.kcal > 600) return false;
+    if (strict && night && r.t > 90) return false;
+    return true;
+  }
+  function countMeal(r, cnt){ var t = mealType(r); ['pasta','guiso','frito','carne','pescado','veg'].forEach(function(k){ if (t[k]) cnt[k]++; }); if (t.kcal > 950) cnt.heavy++; }
   function autoMenu(){
     var prev = {};
     Object.keys(menu.slots).forEach(function(k){ if (slotVisible(k) && !menu.lock[k]){ prev[menu.slots[k]] = 1; delete menu.slots[k]; delete menu.side[k]; } });
-    var used = {}, iconCount = {};
-    Object.keys(menu.slots).forEach(function(k){ used[menu.slots[k]] = 1; var rr = recipeByName(menu.slots[k]); if (rr){ var ic0 = dishIcon(rr); iconCount[ic0] = (iconCount[ic0] || 0) + 1; } });
+    var used = {}, iconCount = {}, cnt = {pasta:0, guiso:0, frito:0, carne:0, pescado:0, veg:0, heavy:0};
+    Object.keys(menu.slots).forEach(function(k){ used[menu.slots[k]] = 1; var rr = recipeByName(menu.slots[k]); if (rr){ var ic0 = dishIcon(rr); iconCount[ic0] = (iconCount[ic0] || 0) + 1; countMeal(rr, cnt); } });
     var pool = menuPool();
     var fresh = pool.filter(function(r){ return !prev[r.n]; });
     if (fresh.length >= 20) pool = fresh;
     pool.sort(function(a, b){ return Math.random() - .5; });
     pool.sort(function(a, b){ return (a.p.indexOf('AR') === -1) - (b.p.indexOf('AR') === -1); });
-    var last = '', sideLast = '';
+    var last = '', sideLast = '', slotsTotal = 0;
+    DAYS.forEach(function(d, di){ MEALS.forEach(function(m){ if (slotVisible(di + '-' + m[0])) slotsTotal++; }); });
+    var done = 0;
     DAYS.forEach(function(d, di){ MEALS.forEach(function(m){
       var key = di + '-' + m[0];
-      if (menu.slots[key]) { last = dishIcon(recipeByName(menu.slots[key]) || {n:''}); return; }
-      for (var k = 0; k < pool.length; k++){
-        var r = pool[k];
-        var ic = dishIcon(r);
-        if (used[r.n] || ic === last || (iconCount[ic] || 0) >= 2) continue;
-        if (m[0] === 'c' && r.t > 90 && Math.random() < .7) continue;
-        menu.slots[key] = r.n; menu.side[key] = pickSide(r, sideLast); if (menu.side[key]) sideLast = menu.side[key]; used[r.n] = 1; last = ic; iconCount[ic] = (iconCount[ic] || 0) + 1; pool.splice(k, 1); break;
+      if (menu.slots[key]) { last = dishIcon(recipeByName(menu.slots[key]) || {n:''}); done++; return; }
+      if (!slotVisible(key)) return;
+      /* pescado al menos 2 veces por semana: si viene faltando, lo buscamos primero */
+      var wantFish = cnt.pescado < 2 && done >= slotsTotal * (cnt.pescado + 1) / 3;
+      var order = wantFish ? pool.filter(function(r){ return MT.pescado.test(r.n); }).concat(pool.filter(function(r){ return !MT.pescado.test(r.n); })) : pool;
+      var pick = null;
+      for (var pass = 0; pass < 3 && !pick; pass++){
+        for (var k = 0; k < order.length; k++){
+          var r = order[k], ic = dishIcon(r);
+          if (used[r.n]) continue;
+          if (pass < 2 && (ic === last || (iconCount[ic] || 0) >= 2)) continue;
+          if (!mealFits(r, m[0], cnt, pass === 0)) continue;
+          pick = r; break;
+        }
       }
-      if (!menu.slots[key]){
-        var all = menuPool().filter(function(r){ return !used[r.n]; });
-        if (all.length){ var r2 = all[Math.floor(Math.random() * all.length)]; menu.slots[key] = r2.n; menu.side[key] = pickSide(r2, sideLast); used[r2.n] = 1; last = dishIcon(r2); }
-      }
+      if (!pick){ var all = menuPool().filter(function(r){ return !used[r.n] && mealFits(r, m[0], cnt, false); }); if (!all.length) all = menuPool().filter(function(r){ return !used[r.n]; }); if (all.length) pick = all[Math.floor(Math.random() * all.length)]; }
+      if (!pick) return;
+      var lightSide = m[0] === 'c' || diet === 'light' || mealType(pick).kcal > 750;
+      menu.slots[key] = pick.n; menu.side[key] = pickSide(pick, sideLast, lightSide); if (menu.side[key]) sideLast = menu.side[key];
+      used[pick.n] = 1; last = dishIcon(pick); iconCount[last] = (iconCount[last] || 0) + 1; countMeal(pick, cnt); done++;
+      var pi = pool.indexOf(pick); if (pi !== -1) pool.splice(pi, 1);
     }); });
   }
   document.addEventListener('click', function(e){
@@ -5774,7 +5883,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     var rm = e.target.closest('[data-rm]');
     if (rm){ delete menu.slots[rm.getAttribute('data-rm')]; delete menu.lock[rm.getAttribute('data-rm')]; delete menu.side[rm.getAttribute('data-rm')]; saveMenu(); renderMenu(); return; }
     var sl = e.target.closest('[data-slot]');
-    if (sl && !sl.classList.contains('empty') && menu.slots[sl.getAttribute('data-slot')]){
+    var mv = e.target.closest('[data-mview]');
+    if (mv && sl && menu.slots[sl.getAttribute('data-slot')]){
       var vk = sl.getAttribute('data-slot'), vr = recipeByName(menu.slots[vk]);
       if (vr){
         picking = null; renderMenu();
@@ -6009,6 +6119,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     return '🛍️';
   }
   function renderShop(){
+    updBack();
     var box = document.getElementById('shop');
     box.hidden = false;
     document.getElementById('shop-list').hidden = false;
@@ -6520,11 +6631,11 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   });
   elRes.addEventListener('click', function(e){
     var cb = e.target.closest('.close-btn');
-    if (cb){ showClose = !showClose; shown = 3; renderResults(true); try { elRes.scrollIntoView({behavior:'smooth', block:'start'}); } catch (er) {} return; }
+    if (cb){ showClose = !showClose; shown = pageN(); renderResults(true); try { elRes.scrollIntoView({behavior:'smooth', block:'start'}); } catch (er) {} return; }
     var more = e.target.closest('.more-btn');
     if (more){
       var y = window.scrollY;
-      shown += 3; renderResults(true);
+      shown += pageN(); renderResults(true);
       window.scrollTo(0, y);
       return;
     }
@@ -6728,7 +6839,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     entreno: {ico:'🏋️', l:'Para entrenar', d:'Más proteína y colaciones antes y después de entrenar'},
     bajar:   {ico:'⚖️', l:'Para bajar de peso', d:'Platos livianos, con verduras y fibra, y porciones medidas'},
     sano:    {ico:'🥗', l:'Comer más sano', d:'Sin contar calorías: días variados y equilibrados'},
-    nutri:   {ico:'📋', l:'Mi plan del nutricionista', d:'Cargá lo que te dio, comida por comida'}
+    nutri:   {ico:'📋', l:'Mi plan con el nutricionista', d:'Cargá lo que te dio, comida por comida'}
   };
   var OBJ_KEYS = Object.keys(OBJ);
   var TR_X = [0.5, 1, 1.5, 2, 2.5, 3];
@@ -6739,29 +6850,33 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       ['kcal','prot','peso'].forEach(function(k){ var v = +t0[k]; if (v > 0 && v < 20000) tr[k] = v; });
       if (t0.cuando === 'manana') tr.cuando = 'manana';
       tr.extra = t0.extra !== false;
+      if (t0.col !== undefined) tr.col = !!t0.col;
       if (t0.days && typeof t0.days === 'object') tr.days = t0.days;
       if (t0.store && typeof t0.store === 'object') tr.store = t0.store;
       if (OBJ[t0.obj]) tr.obj = t0.obj;
       else if (tr.kcal || tr.prot || Object.keys(tr.days).length) tr.obj = 'entreno';
     }
   } catch (e) {}
-  var trChoose = false;
+  var trChoose = true; /* el plan siempre abre en su pantalla principal */
   function trNeedsMeta(o){ return o === 'entreno' || o === 'bajar'; }
   trMeta = trNeedsMeta(tr.obj) && !tr.kcal && !tr.prot;
   /* Cada objetivo guarda su propio plan y su meta: si cambiás de objetivo y volvés, está todo como lo dejaste */
   function trSwitch(o){
     if (!OBJ[o] || o === tr.obj) return;
-    if (tr.obj) tr.store[tr.obj] = {kcal:tr.kcal, prot:tr.prot, extra:tr.extra, days:tr.days};
+    if (tr.obj) tr.store[tr.obj] = {kcal:tr.kcal, prot:tr.prot, extra:tr.extra, col:tr.col, days:tr.days};
     var st = tr.store[o] || {};
-    tr.kcal = st.kcal || 0; tr.prot = st.prot || 0; tr.extra = st.extra !== undefined ? st.extra : o === 'entreno'; tr.days = st.days || {};
+    tr.kcal = st.kcal || 0; tr.prot = st.prot || 0; tr.extra = st.extra !== undefined ? st.extra : o === 'entreno'; tr.col = st.col; tr.days = st.days || {};
     tr.obj = o; trMeta = trNeedsMeta(o) && !tr.kcal && !tr.prot; trPick = null; trMsg = ''; trPickMode = 'app';
     trSave();
   }
   function trSave(){ try { localStorage.setItem('que-comemos-entreno', JSON.stringify(tr)); } catch (e) {} }
+  function trCol(){ return tr.col !== undefined ? !!tr.col : tr.obj !== 'entreno' && tr.obj !== 'sano' && !!tr.extra; }
   function trSlots(){
-    if (tr.obj === 'entreno') return !tr.extra ? ['d','a','m','c'] : tr.cuando === 'manana' ? ['d','pre','post','a','m','c'] : ['d','a','m','pre','post','c'];
-    if (tr.obj === 'sano') return ['d','a','m','c'];
-    return tr.extra ? ['d','c1','a','m','c2','c'] : ['d','a','m','c'];
+    var base = tr.obj === 'entreno' && tr.extra ? (tr.cuando === 'manana' ? ['d','pre','post','a','m','c'] : ['d','a','m','pre','post','c']) : ['d','a','m','c'];
+    if (!trCol()) return base;
+    /* colaciones: media mañana antes del almuerzo y de la tarde antes de la cena */
+    base = base.slice(); base.splice(base.indexOf('a'), 0, 'c1'); base.splice(base.indexOf('m') + 1, 0, 'c2');
+    return base;
   }
   function trDayObj(di){ var k = String(di); if (!tr.days[k] || typeof tr.days[k] !== 'object') tr.days[k] = {}; return tr.days[k]; }
   /* Armador de licuados: [clave, ícono, nombre, porción, kcal, proteína, para la lista: cantidad, unidad, singular, plural] */
@@ -6988,7 +7103,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     }
     h += guideHtml('entrenar');
     var low = tr.kcal && tr.kcal < 1200 ? '<p class="tr-warn" id="tr-low">⚠️ Es una meta muy baja. Para bajar de peso de forma sana, conviene hacerlo con un médico o nutricionista.</p>' : '';
-    var colLbl = '<label class="tr-chk"><input type="checkbox" id="tr-extra"' + (tr.extra ? ' checked' : '') + '> Sumar colaciones a media mañana y a la tarde</label>';
+    var colLbl = '';
     /* Meta */
     if (tr.obj === 'sano'){
       h += '<div class="tr-goal calm"><span>🥗</span><span class="t"><b>Sin contar calorías</b><small>Armamos días variados, con verduras y legumbres, y pocas frituras.</small></span></div>';
@@ -7014,13 +7129,13 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
         (sug ? '<p class="note">Para quienes entrenan se suele recomendar entre 1,4 y 2 g de proteína por kilo de peso. Para ' + tr.peso + ' kg son entre <b>' + sug[0] + ' y ' + sug[1] + ' g</b> por día.</p><button type="button" class="btn ghost" data-trsug="' + sug[2] + '">Usar ' + sug[2] + ' g</button>' : '<p class="note">Poné tu peso y te decimos un número orientativo.</p>') +
         '</details>' +
         '<p class="sub">¿Cuándo entrenás?</p><div class="tr-seg"><button type="button" data-trwhen="manana" aria-pressed="' + (tr.cuando === 'manana') + '">🌅 A la mañana</button><button type="button" data-trwhen="tarde" aria-pressed="' + (tr.cuando !== 'manana') + '">🌇 Tarde o noche</button></div>' +
-        '<label class="tr-chk"><input type="checkbox" id="tr-extra"' + (tr.extra ? ' checked' : '') + '> Sumar comidas antes y después de entrenar</label>' +
+        '<label class="tr-chk"><input type="checkbox" id="tr-extra"' + (tr.extra ? ' checked' : '') + '> Sumar comidas antes y después de entrenar (aparte de las colaciones)</label>' +
         '<button type="submit" class="btn big">✅ Listo</button></div></form>';
     } else {
       var gl = tr.obj === 'entreno' ? (tr.kcal ? trNum(tr.kcal) + ' kcal' : 'Sin meta de calorías') + ' · ' + (tr.prot ? tr.prot + ' g de proteína' : 'sin meta de proteína')
         : tr.obj === 'bajar' ? (tr.kcal ? trNum(tr.kcal) + ' kcal por día' : 'Unas 1.800 kcal por día')
         : (tr.kcal || tr.prot ? [tr.kcal ? trNum(tr.kcal) + ' kcal' : '', tr.prot ? tr.prot + ' g de proteína' : ''].filter(Boolean).join(' · ') : 'Sin meta anotada');
-      var gs = tr.obj === 'entreno' ? 'Entrenás ' + (tr.cuando === 'manana' ? 'a la mañana' : 'a la tarde o noche') + (tr.extra ? ' · con colaciones' : '') : (tr.extra ? 'Con colaciones' : 'Desayuno, almuerzo, merienda y cena');
+      var gs = tr.obj === 'entreno' ? 'Entrenás ' + (tr.cuando === 'manana' ? 'a la mañana' : 'a la tarde o noche') + (tr.extra ? ' · con comidas para el entreno' : '') + (trCol() ? ' · con colaciones' : '') : (trCol() ? 'Con colaciones' : 'Desayuno, almuerzo, merienda y cena');
       h += '<button type="button" class="tr-goal" data-trmeta="1"><span>🎯</span><span class="t"><b>' + gl + '</b><small>' + gs + '</small></span><span class="a">Cambiar</span></button>' + low;
     }
     /* Días */
@@ -7039,9 +7154,10 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       var name = r ? esc(r.n) + (it.sd && recipeByName(it.sd) ? ' <span class="mr-side">con ' + esc(sideLabel(it.sd)) + '</span>' : '') : esc(it.t || it.r || '');
       var ctl = r || it.lz ? '<span class="tr-x"><span role="button" data-trx="-1" data-trs="' + s + '" aria-label="Menos">−</span><em>' + trPortion(it.x || 1) + '</em><span role="button" data-trx="1" data-trs="' + s + '" aria-label="Más">+</span></span>' : '';
       var lk = !!it.l;
-      return '<div class="mrow tr-item' + (lk ? ' locked' : '') + act + '"><span class="mr-ico">' + (r ? dishIcon(r) : it.lz ? '🥤' : '📝') + '</span><span class="mr-t" role="button" ' + (r ? 'data-trview="' : 'data-trch="') + s + '"><small>' + TR_SL[s] + '</small><b>' + name + '</b>' + (tr.obj === 'sano' ? '' : '<span class="tr-n">' + (v[0] || v[1] ? trNutTxt(v[0], v[1]) : 'Sin calorías anotadas') + '</span>') + ctl + '</span>' +
+      return '<div class="mrow tr-item' + (lk ? ' locked' : '') + act + '">' + (r ? '<span class="mr-ico tapico" role="button" aria-label="Ver la receta" data-trview="' + s + '">' + dishIcon(r) + '</span>' : '<span class="mr-ico" role="button" data-trch="' + s + '">' + (it.lz ? '🥤' : '📝') + '</span>') + '<span class="mr-t" role="button" data-trch="' + s + '"><small>' + TR_SL[s] + '</small><b>' + name + '</b>' + (tr.obj === 'sano' ? '' : '<span class="tr-n">' + (v[0] || v[1] ? trNutTxt(v[0], v[1]) : 'Sin calorías anotadas') + '</span>') + ctl + '</span>' +
         '<span class="mr-pin" data-trlock="' + s + '" role="button" aria-label="' + (lk ? 'Destrabar' : 'Dejar fijo') + '"><span class="pin">📌</span>' + (lk ? '<em>Fijo</em>' : '') + '</span><span class="mr-x" data-trrm="' + s + '" role="button" aria-label="Quitar">✕</span></div>' + (trPick === s ? trPicker(s) : '');
     }).join('');
+    h += trCol() ? '<button type="button" class="tr-colx" data-trcol="0">Quitar las colaciones</button>' : '<button type="button" class="tr-addcol" data-trcol="1">🍎 <b>Sumar colaciones</b><small>Una fruta, un yogur, frutos secos… y se suman al total</small></button>';
     if (tr.obj === 'sano') h += '<div class="dc-tot tr-tot"><small>Tratá de sumar verduras en el almuerzo y la cena, y fruta durante el día. No reemplaza el consejo de un nutricionista.</small></div></div>';
     else h += '<div class="dc-tot tr-tot">' + (tot.n ? trBar('🔥 Calorías', tot.k, tr.obj === 'bajar' ? (tr.kcal || 1800) : tr.kcal, 'kcal') + (tr.obj === 'bajar' && !tr.prot ? '' : trBar('💪 Proteína', tot.p, tr.prot, 'g')) : '<span class="tr-empty">' + (tr.obj === 'nutri' ? '👆 Tocá <b>＋</b> en cada comida y escribí lo que dice tu plan.' : '👆 Tocá <b>＋</b> en cada comida, o abajo <b>✨ Armar el día por mí</b>.') + '</span>') +
       '<small>Valores aproximados, calculados con las cantidades de cada receta. No reemplazan el consejo de un nutricionista.</small></div></div>';
@@ -7049,7 +7165,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     h += '<div class="actions tr-act">' + (tr.obj === 'nutri' ? '' : '<button type="button" class="btn big" data-trauto="1">✨ Armar el día por mí</button>') +
       (tot.n ? '<button type="button" class="btn ghost" data-trcopy="1">📋 Copiar este día a toda la semana</button>' : '') +
       (Object.keys(tr.days).some(function(k){ return Object.keys(tr.days[k] || {}).length; }) ? '<button type="button" class="btn ghost tr-shop" id="tr-to-shop"><b>🛒 Pasar a la lista de compras</b><small>Los ingredientes de toda la semana</small></button>' : '') + '</div>';
-    if (tot.n) h += '<p class="note">' + (tr.obj === 'nutri' ? 'Tocá una comida para cambiarla. "Copiar este día" te ahorra cargar el plan día por día.' : 'Tocá un plato para ver la receta · 📌 lo deja fijo. Cada vez que tocás "Armar", cambia todo lo que no está fijo.') + '</p>';
+    if (tot.n) h += '<p class="note">' + (tr.obj === 'nutri' ? 'Tocá una comida para cambiarla. "Copiar este día" te ahorra cargar el plan día por día.' : 'Tocá el dibujo para ver la receta y el nombre para cambiar el plato · 📌 lo deja fijo. Cada vez que tocás "Armar", cambia todo lo que no está fijo.') + '</p>';
     var keep = document.activeElement && document.activeElement.id === 'tr-pick-q';
     el.innerHTML = h;
     if (keep){ var inp = document.getElementById('tr-pick-q'); if (inp){ inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} } }
@@ -7099,6 +7215,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
         var best = null, bs = 1e9;
         trPool(s).forEach(function(r){
           if (used0[r.n]) return;
+          if (s === 'c'){ var mt0 = mealType(r); if (mt0.guiso || mt0.frito || mt0.kcal > 700) return; }
           var sc = Math.random() + (icons[dishIcon(r)] ? 0.8 : 0) + (usedWeek && usedWeek[r.n] ? 0.5 : 0) - Math.min(0.3, trFib(r) * 0.06);
           if (sc < bs){ bs = sc; best = r; }
         });
@@ -7118,7 +7235,8 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       var cands = [];
       trPool(s).forEach(function(r){
         if (usedDay[r.n]) return;
-        var sd = trSmall(s) ? '' : pickSide(r), sr = sd && recipeByName(sd), sn = sr && sr._n ? sr._n : [0, 0];
+        if (s === 'c' && tr.obj !== 'entreno'){ var mt1 = mealType(r); if (mt1.guiso || mt1.frito) return; }
+        var sd = trSmall(s) ? '' : pickSide(r, '', s === 'c' || tr.obj === 'bajar'), sr = sd && recipeByName(sd), sn = sr && sr._n ? sr._n : [0, 0];
         xs.forEach(function(x){
           var k = (r._n[0] + sn[0]) * x, p = (r._n[1] + sn[1]) * x;
           var sc = Math.abs(k - tk) / tk + (tp ? Math.max(0, tp - p) / tp * 1.3 + Math.max(0, p - tp * 1.2) / tp * 0.8 : -trDens(r) / (tr.obj === 'bajar' ? 80 : 40)) - (tr.obj === 'bajar' ? Math.min(0.3, trFib(r) * 0.05) : 0) + (usedWeek && usedWeek[r.n] ? 0.35 : 0) + (x !== 1 ? 0.05 : 0);
@@ -7199,6 +7317,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       if ((b = c('[data-trch]'))){ var s0 = b.getAttribute('data-trch'), it0 = trDayObj(trDay)[s0]; trPick = trPick === s0 ? null : s0; trPickQ = ''; trPickMode = it0 && it0.lz ? 'lic' : 'app'; trLz = it0 && it0.lz ? JSON.parse(JSON.stringify(it0.lz)) : {f:[], b:'', e:[]}; trPickQ = it0 && it0.t && !it0.lz ? it0.t : ''; trTk = it0 && !it0.e && +it0.k ? String(it0.k) : ''; trTp = it0 && !it0.e && +it0.p ? String(it0.p) : ''; renderTrain(); trFocusQ(); return; }
       if ((b = c('[data-trslot]'))){ var s1 = b.getAttribute('data-trslot'); trPick = trPick === s1 ? null : s1; trPickQ = ''; trPickMode = 'app'; trLz = {f:[], b:'', e:[]}; trTk = trTp = ''; renderTrain(); trFocusQ(); return; }
       if (c('[data-trtxt]')){ trSaveTxt(); return; }
+      if ((b = c('[data-trcol]'))){ tr.col = b.getAttribute('data-trcol') === '1'; trPick = null; trSave(); renderTrain(); return; }
       if ((b = c('[data-trpm]'))){ var pm = b.getAttribute('data-trpm'); trPickMode = pm === 'txt' || pm === 'lic' ? pm : 'app'; renderTrain(); return; }
       if ((b = c('[data-lzidea]'))){ trLz = JSON.parse(JSON.stringify(LZ_IDEAS[+b.getAttribute('data-lzidea')][1])); renderTrain(); return; }
       if ((b = c('[data-lz]'))){
@@ -7348,6 +7467,47 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     'Ante la duda, tiralo: el olor y el aspecto no siempre avisan.'
   ];
   /* [ícono, pregunta, respuesta, palabras para encontrarla] */
+  /* Cortes: [ícono, nombre, cómo es, para qué se usa, búsqueda en YouTube] */
+  var CK_CORTES = {
+    verd: [
+      ['🔪', 'Picado fino (brunoise)', 'Cubitos muy chicos, de 2 o 3 mm. Primero se corta en láminas, después en tiras finas y al final de costado.', 'Sofritos, salsas, rellenos, guisos.', 'corte brunoise cebolla'],
+      ['🥕', 'Juliana', 'Tiras finas y largas, de 3 o 4 mm de grosor, como fósforos largos.', 'Salteados, wok, ensaladas, sopas.', 'corte juliana verduras'],
+      ['🧅', 'En pluma', 'La cebolla cortada al medio y en tiras finas siguiendo sus líneas, de la raíz a la punta.', 'Salsas, cebolla caramelizada, tartas, pizzas.', 'cortar cebolla en pluma'],
+      ['🥔', 'En cubos (dados)', 'Cubos parejos de 1 a 2 cm, para que se cocinen todos al mismo tiempo.', 'Guisos, sopas, papas al horno, ensaladas.', 'cortar verduras en cubos parejos'],
+      ['🥒', 'Rodajas', 'Discos del mismo grosor. En diagonal se llaman "al bies" y quedan más largas.', 'Zanahoria, zucchini, papa para el horno, berenjena.', 'cortar verduras en rodajas'],
+      ['🍟', 'Bastones', 'Rectángulos de 1 cm de lado y 6 o 7 cm de largo.', 'Papas fritas, bastones para picar con dips.', 'cortar papas en bastones'],
+      ['🍋', 'Gajos', 'A lo largo, desde el centro hacia afuera, como una naranja.', 'Papas rústicas, tomate, cebolla al horno, limón.', 'cortar papas en gajos'],
+      ['🌿', 'Chiffonade', 'Se apilan las hojas, se enrollan como un cigarro y se cortan en tiritas finitas.', 'Albahaca, espinaca, lechuga, acelga.', 'corte chiffonade albahaca'],
+      ['🥕', 'Láminas', 'Rebanadas muy finas a lo largo, con cuchillo, mandolina o pelapapas.', 'Gratinados, carpaccio de verduras, lasaña de verduras.', 'cortar verduras en láminas finas'],
+      ['🍅', 'Concassé', 'Tomate pelado (30 segundos en agua hirviendo), sin semillas y en cubitos.', 'Salsas frescas, bruschettas, pico de gallo.', 'tomate concasse como hacer'],
+      ['🧅', 'Mirepoix', 'Cubos medianos de cebolla, zanahoria y apio, en partes parecidas.', 'Base de caldos, guisos y salsas.', 'mirepoix como cortar'],
+      ['🧀', 'Rallado', 'Con la cara gruesa del rallador para que quede en hebras, o la fina para que quede casi en polvo.', 'Zanahoria para ensaladas, quesos, ajo, jengibre, ralladura de limón.', 'como rallar verduras'],
+      ['🔪', 'Cómo agarrar el cuchillo', 'Mano de cuchillo: agarralo cerca de la hoja. La otra mano en "garra", con las puntas de los dedos dobladas hacia adentro, para no cortarte.', 'Para todos los cortes. Un cuchillo afilado es más seguro que uno sin filo.', 'como agarrar el cuchillo tecnica garra']
+    ],
+    carne: [
+      ['🥩', 'Asado de tira', 'Costillas cortadas en tiras, con hueso y grasa.', 'Parrilla a fuego moderado, 1½ a 2 horas, primero del lado del hueso.', 'corte asado de tira parrilla'],
+      ['🥩', 'Vacío', 'Corte grande del costado, con una capa de grasa y membrana. Muy jugoso y sabroso.', 'Parrilla lenta (2 a 2½ horas) o al horno.', 'corte vacio parrilla'],
+      ['🥩', 'Matambre', 'Lámina fina entre el cuero y las costillas.', 'Arrollado, a la pizza, a la leche o a la parrilla.', 'matambre corte como preparar'],
+      ['🥩', 'Entraña', 'Tira fina y larga del diafragma. Sabrosa y tierna.', 'Parrilla o plancha a fuego fuerte y rápido (20 a 30 minutos). Sacale la membrana o dejala para que quede crocante.', 'entraña corte parrilla'],
+      ['🥩', 'Bife de chorizo', 'Bife angosto del lomo alto, con una franja de grasa al costado. Grueso (3 cm).', 'Plancha o parrilla. Es el bife clásico de las parrillas.', 'bife de chorizo corte'],
+      ['🥩', 'Ojo de bife', 'Bife ancho sin hueso, con grasa entreverada (marmoleado). Muy jugoso.', 'Parrilla o plancha a fuego fuerte.', 'ojo de bife corte'],
+      ['🦴', 'Costeleta', 'Bife con el hueso en forma de T: de un lado tiene lomo y del otro bife de chorizo.', 'Parrilla o plancha. Va bien con papas fritas o ensalada.', 'costeleta corte de carne argentina'],
+      ['🥩', 'Lomo', 'El corte más tierno y magro. Alargado, sin hueso.', 'Medallones, lomo al horno, a la pimienta, lomito.', 'lomo corte medallones'],
+      ['🥩', 'Colita de cuadril', 'Corte triangular, tierno y con poca grasa.', 'Entera al horno o a la parrilla, o en bifes.', 'colita de cuadril corte'],
+      ['🥩', 'Peceto', 'Cilíndrico, muy magro y parejo.', 'Vitel toné, peceto al horno, mechado, carpaccio.', 'peceto corte'],
+      ['🥩', 'Nalga y bola de lomo', 'Cortes magros y tiernos, sin hueso.', 'Milanesas, escalopes, bifes finos.', 'nalga corte milanesas'],
+      ['🥩', 'Cuadrada y paleta', 'Cortes con algo de nervio, que se ablandan con cocción lenta.', 'Estofados, guisos, carne al horno, carne picada.', 'paleta corte estofado'],
+      ['🥩', 'Roast beef', 'Del lomo alto delantero, con algo de grasa.', 'Al horno, estofado, carne a la cacerola.', 'roast beef corte'],
+      ['🦴', 'Osobuco', 'Rodaja de la pierna con hueso y médula en el centro.', 'Cocción lenta: osobuco a la cacerola, guisos, caldos.', 'osobuco corte'],
+      ['🦴', 'Falda', 'Con hueso y bastante grasa.', 'Puchero, caldos, locro.', 'falda puchero corte'],
+      ['🥩', 'Tapa de asado y picaña', 'Cortes con una capa gruesa de grasa arriba, muy sabrosos.', 'Parrilla o al horno, cocción lenta del lado de la grasa.', 'picaña tapa de asado corte'],
+      ['🍗', 'Pollo: pechuga y suprema', 'La suprema es la pechuga sin hueso ni piel, cortada a la mitad.', 'Plancha, milanesas, al horno. Se seca rápido: no la pases de cocción.', 'como cortar pechuga suprema de pollo'],
+      ['🍗', 'Pollo: pata muslo', 'La pata y el muslo juntos. Más jugoso que la pechuga.', 'Al horno, a la parrilla, en guisos y al disco.', 'como trozar un pollo entero'],
+      ['🐖', 'Cerdo: bondiola', 'Del cuello, con grasa entreverada. Muy tierna si se cocina despacio.', 'Al horno, a la parrilla, en sándwich o desmechada.', 'bondiola de cerdo corte'],
+      ['🐖', 'Cerdo: matambre, carré y costeletas', 'El matambre es fino y tierno; el carré es el lomo con hueso, que cortado en rodajas da las costeletas.', 'Matambre a la pizza, costeletas a la plancha o al horno.', 'matambre de cerdo corte']
+    ]
+  };
+  var ckCut = 'verd';
   var CK_PREG = [
     ['🧀', '¿Qué queso le pongo al lomito o a un sándwich caliente?', 'Uno en fetas que se derrita bien: <b>queso de máquina, tybo o dambo</b>. Si lo querés más cremoso, mozzarella o queso cremoso. Para un gusto más fuerte, una feta de provoleta. Ponelo sobre la carne en la plancha y tapá 1 minuto: se derrite sin pasar la carne.', 'lomito sandwich sanguche tostado hamburguesa derretir'],
     ['🍕', '¿Qué queso es mejor para la pizza?', '<b>Mozzarella</b> (muzzarella), bien escurrida y cortada en cubos o rallada gruesa. Ponela en los últimos 8 a 10 minutos de horno para que se derrita sin quemarse. Para fugazzeta, mozzarella con cebolla; para pizza de cancha, sin queso.', 'pizza muzza fugazzeta'],
@@ -7449,14 +7609,14 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
     ['🍞', '¿Cómo aprovecho el pan duro?', 'Hacé pan rallado (secalo bien en el horno y procesalo), torrejas, budín de pan o tostadas con ajo y aceite para sopas y ensaladas. Todas están en las recetas de la app.', 'pan duro viejo aprovechar sobras']
   ];
   var ckSec = 'preg', ckPQ = '', ckQ = '', ckTimers = [], ckTick = null, ckWake = null;
-  try { var ck0 = JSON.parse(localStorage.getItem('que-comemos-cocina') || 'null'); if (ck0){ if (['preg','reemp','medidas','dura','timer'].indexOf(ck0.sec) !== -1) ckSec = ck0.sec; if (Array.isArray(ck0.timers)) ckTimers = ck0.timers.filter(function(t){ return t && t.end > Date.now() - 3600000; }).slice(0, 6); } } catch (e) {}
+  try { var ck0 = JSON.parse(localStorage.getItem('que-comemos-cocina') || 'null'); if (ck0){ if (['preg','reemp','cortes','medidas','dura','timer'].indexOf(ck0.sec) !== -1) ckSec = ck0.sec; if (Array.isArray(ck0.timers)) ckTimers = ck0.timers.filter(function(t){ return t && t.end > Date.now() - 3600000; }).slice(0, 6); } } catch (e) {}
   function ckSave(){ try { localStorage.setItem('que-comemos-cocina', JSON.stringify({sec:ckSec, timers:ckTimers})); } catch (e) {} }
   function ckClock(ms){ var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + x).slice(-2); }
   function ckTable(rows, cls){ return '<table class="ck-tab' + (cls ? ' ' + cls : '') + '">' + rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return i ? '<td>' + c + '</td>' : '<th scope="row">' + c + '</th>'; }).join('') + '</tr>'; }).join('') + '</table>'; }
   function renderCocina(){
     var el = document.getElementById('cocina-body');
     if (!el) return;
-    var SEC = [['reemp', '🔄', 'Reemplazos'], ['medidas', '⚖️', 'Medidas'], ['dura', '🧊', 'Cuánto dura'], ['timer', '⏱️', 'Temporizador']];
+    var SEC = [['reemp', '🔄', 'Reemplazos'], ['cortes', '🔪', 'Cortes'], ['medidas', '⚖️', 'Medidas'], ['dura', '🧊', 'Cuánto dura'], ['timer', '⏱️', 'Temporizador']];
     var h = '<div class="tr-objs mini ck-seg" role="group" aria-label="Sección">' +
       '<label class="ck-ask' + (ckSec === 'preg' ? ' on' : '') + '"><span class="to-ico">❓</span><input type="search" id="ck-pq" maxlength="60" enterkeyhint="search" placeholder="Preguntas de cocina: escribí acá" aria-label="Preguntas de cocina: escribí tu duda" value="' + esc(ckPQ) + '" autocomplete="off"></label>' + SEC.map(function(x){ return '<button type="button" data-cksec="' + x[0] + '" aria-pressed="' + (ckSec === x[0]) + '"><span class="to-ico">' + x[1] + '</span><span class="to-t"><b>' + x[2] + '</b></span></button>'; }).join('') + '</div>';
     if (ckSec === 'preg'){
@@ -7470,6 +7630,13 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
       h += (!pws.length ? '<p class="note">' + CK_PREG.length + ' preguntas frecuentes. Escribí arriba (ej: queso, arroz, huevo) o tocá una para ver la respuesta.</p>' : '') +
         pl.map(function(x){ return '<details class="ck-faq"' + (pws.length && pl.length <= 2 ? ' open' : '') + '><summary><span class="ck-ico">' + x[0] + '</span><b>' + x[1] + '</b></summary><p>' + x[2] + '</p></details>'; }).join('') +
         (pws.length && !pl.length ? '<p class="note">Todavía no tenemos esa pregunta. Probá con otra palabra, o mirá en Reemplazos y Medidas.</p>' : '');
+    } else if (ckSec === 'cortes'){
+      h += '<div class="tr-seg"><button type="button" data-ckcut="verd" aria-pressed="' + (ckCut === 'verd') + '">🥕 Verduras</button><button type="button" data-ckcut="carne" aria-pressed="' + (ckCut === 'carne') + '">🥩 Carnes</button></div>' +
+        '<p class="note">' + (ckCut === 'verd' ? 'Tocá un corte para ver cómo se hace y para qué sirve.' : 'Los cortes como se piden en la carnicería, y para qué conviene cada uno.') + '</p>' +
+        CK_CORTES[ckCut].map(function(x){
+          return '<details class="ck-faq"><summary><span class="ck-ico">' + x[0] + '</span><b>' + x[1] + '</b></summary><p>' + x[2] + '</p><p><b>Para:</b> ' + x[3] + '</p>' +
+            '<a class="yt-btn" href="' + yt(x[4]) + '" target="_blank" rel="noopener"><span class="yt-play">' + PLAY_SVG + '</span><span><b>' + (ckCut === 'verd' ? 'Cómo se corta' : 'Ver el corte') + '</b><small>Videos en YouTube</small></span></a></details>';
+        }).join('');
     } else if (ckSec === 'reemp'){
       /* Primero lo que coincide con el ingrediente que falta; después, donde aparece como opción */
       var q = norm(ckQ).replace(/^(no tengo|me falta|reemplazo de|reemplazar|sin)\s+/, ''), ws = q.split(/\s+/).filter(function(w){ return w.length > 1 && !{de:1, la:1, el:1, con:1, para:1}[w]; }).map(function(w){ return w.length > 3 ? w.replace(/(es|s)$/, '') : w; });
@@ -7542,6 +7709,7 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   if (ckBody){
     ckBody.addEventListener('click', function(e){
       var b = e.target.closest('[data-cksec]');
+      var cc = e.target.closest('[data-ckcut]'); if (cc){ ckCut = cc.getAttribute('data-ckcut'); renderCocina(); return; }
       if (b){
         var same = ckSec === b.getAttribute('data-cksec');
         ckSec = b.getAttribute('data-cksec'); ckSave(); renderCocina();
@@ -7564,12 +7732,12 @@ button:active:not(:disabled), .btn:active, a.btn:active, [role="button"]:active,
   /* ===== Guía de la primera vez: 3 pasos por herramienta; "Entendido" la cierra para siempre ===== */
   var GUIDES = {
     tengo:    ['Cocinar con lo que tenés', ['Tocá una categoría (Verduras, Carnes…) y marcá lo que tenés en casa.', 'Si algo no aparece, escribilo en "¿Falta algo?".', 'Más abajo aparecen los platos que podés hacer y qué te falta para cada uno.']],
-    semana:   ['Cómo armar tu semana', ['Tocá <b>✨ Armalo por mí</b> y la app arma los almuerzos y cenas, con su acompañamiento (milanesas con puré, pescado con papas noisette…). Arriba dice para cuántas personas es: tocalo para cambiarlo.', 'O tocá una comida y escribí ahí mismo, por ejemplo <b>milanesa con puré</b>. Si no está en la app, se guarda como lo escribiste.', 'Tocá un plato para ver la receta o cambiar el acompañamiento; con 📌 lo dejás fijo. Abajo está lo que hay que comprar: marcá <b>Lo tengo</b> y pasalo a la lista.']],
+    semana:   ['Cómo armar tu semana', ['Tocá <b>✨ Armalo por mí</b> y la app arma una semana equilibrada: cenas más livianas que los almuerzos, pescado dos veces y pocas frituras y pastas, cada plato con su acompañamiento. Respeta lo que marcaste en ⚙️ Filtros. Arriba dice para cuántas personas es: tocalo para cambiarlo.', 'O tocá una comida y escribí ahí mismo, por ejemplo <b>milanesa con puré</b>. Si no está en la app, se guarda como lo escribiste.', 'Tocá el dibujo del plato (dice <b>Receta</b>) para verla o cambiar el acompañamiento; tocá el nombre para cambiar el plato. Con 📌 lo dejás fijo. Abajo está lo que hay que comprar: marcá <b>Lo tengo</b> y pasalo a la lista.']],
     compras:  ['Cómo usar tus listas', ['Tocá <b>＋ Nueva lista</b> y ponele un nombre (por ejemplo "Súper").', 'Escribí lo que necesitás y tocá <b>Agregar</b>.', 'En el súper, tocá cada producto para pasarlo al changuito. Si querés, anotá el precio.']],
     precios:  ['Para qué sirve', ['Anotá el producto, cuánto pagaste y en qué súper.', 'La próxima vez te avisa si subió o bajó.', 'Con varios súper anotados, te dice dónde está más barato.']],
-    entrenar: ['Cómo armar tu plan', ['Elegí tu objetivo (entrenar, bajar de peso, comer sano o el plan de tu nutricionista) y poné tu meta, o dejala vacía si no la sabés.', 'Tocá <b>✨ Armar el día por mí</b>, o tocá una comida y escribí lo que vas a comer (ej: <b>2 tostadas con queso</b>): las calorías se calculan solas. Con <b>🥤 Armar un licuado</b> elegís fruta y base.', 'Tocá un plato para ver la receta para 1 persona o cambiar el acompañamiento. Con 📌 lo dejás fijo y abajo pasás todo a la lista de compras.']],
-    cocina:   ['Qué encontrás acá', ['<b>❓ Preguntas de cocina</b>: tocá arriba y escribí tu duda (qué queso va en el lomito, a qué temperatura hierve el agua…). Hay casi 100 respuestas. <b>Reemplazos</b>: lo que te falta y con qué cambiarlo.', '<b>Medidas</b> y <b>Cuánto dura</b>: tazas, cucharas, horno, heladera y freezer.', '<b>Temporizador</b>: te avisa con sonido aunque estés en otra pantalla.']],
-    escanear: ['Cómo escanear', ['Tocá <b>📷 Escanear</b> y apuntá al código de barras. Si no lo lee, sacale una foto o escribí el número.', 'Te mostramos qué tiene: azúcares, sodio, alérgenos.', 'Si marcaste celiaquía, diabetes u otra condición en ⚙️ Filtros, te avisa si no te conviene. Si no tiene código (una fruta, un plato), tocá <b>🔍 ¿Qué es esto?</b> y se abre Google Lens.']],
+    entrenar: ['Cómo armar tu plan', ['Elegí tu objetivo (entrenar, bajar de peso, comer sano o tu plan con el nutricionista) y poné tu meta, o dejala vacía si no la sabés.', 'Tocá <b>✨ Armar el día por mí</b>, o tocá una comida y escribí lo que vas a comer (ej: <b>2 tostadas con queso</b>): las calorías se calculan solas. Con <b>🥤 Armar un licuado</b> elegís fruta y base, y con <b>🍎 Sumar colaciones</b> anotás frutas, yogures o lo que comas entre comidas.', 'Tocá el dibujo del plato (dice <b>Receta</b>) para ver la receta para 1 persona o cambiar el acompañamiento; tocá el nombre para cambiarlo. Con 📌 lo dejás fijo y abajo pasás todo a la lista de compras.']],
+    cocina:   ['Qué encontrás acá', ['<b>❓ Preguntas de cocina</b>: tocá arriba y escribí tu duda (qué queso va en el lomito, a qué temperatura hierve el agua…). Hay casi 100 respuestas. <b>Reemplazos</b>: lo que te falta y con qué cambiarlo. <b>Cortes</b>: de verduras y de carne, con video.', '<b>Medidas</b> y <b>Cuánto dura</b>: tazas, cucharas, horno, heladera y freezer.', '<b>Temporizador</b>: te avisa con sonido aunque estés en otra pantalla.']],
+    escanear: ['Cómo escanear', ['Tocá <b>📷 Escanear</b> y apuntá al código de barras. Si no lo lee, sacale una foto o escribí el número.', 'Te mostramos qué tiene: azúcares, sodio, alérgenos.', 'Si marcaste celiaquía, diabetes u otra condición en ⚙️ Filtros, te avisa si no te conviene. Si no tiene código (una fruta, un plato), tocá <b>🔍 ¿Qué es esto?</b>, sacale una foto y Google Lens te dice qué es.']],
     afuera:   ['Cómo encontrar dónde comer', ['Tocá qué querés comer.', 'Escribí la ciudad o el barrio para ver los mejores, o tocá <b>📍 Lo más cerca</b>.', 'Se abre Google Maps: ahí ves reseñas, horarios y podés filtrar por ⭐ 4,5 o más.']]
   };
   var guideSeen = {};
